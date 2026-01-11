@@ -1,0 +1,63 @@
+{
+  "pages": [
+    {
+      "title": "Programa Hoş Geldiniz",
+      "subtitles": [
+        { "start": 0, "text": "Merhaba değerli hocamız, sınav programı yönetim sistemine hoş geldiniz! " },
+        { "start": 4, "text": "Ben dijital asistanınız olarak, sınav dönemindeki görevlerinizi ve ders süreçlerinizi en kolay şekilde yönetebilmeniz için size rehberlik edeceğim." },
+        { "start": 14, "text": "Bu panel üzerinden, hem gözetmenlik yapacağınız sınavları takip edebilir hem de sorumlu olduğunuz derslerin sınav detaylarını kontrol ederek ihtiyaç halinde ek gözetmen talebinde bulunabilirsiniz." },
+        { "start": 27, "text": "Şimdi, sınav takviminizi planlamanıza yardımcı olacak Gözetmenlik Programım bölümüyle turumuza başlayalım!" }
+      ],
+      "image": "/static/onboarding/instructor/01.png",
+      "audio": "/static/onboarding/instructor/01.mp3"
+    },
+    {
+      "title": "Gözetmenlik Programım",
+      "subtitles": [
+        { "start": 0, "text": "Sınav dönemindeki kişisel görev takviminizi yönettiğiniz Gözetmenlik Programım bölümündeyiz." },
+        { "start": 6, "text": "Sayfanın alt kısmında yer alan bu tabloda; gözetmen olarak atandığınız tüm sınavların tarih, saat, ders adı ve sınav süresi gibi kritik bilgilerini bir arada görebilirsiniz." },
+        { "start": 18, "text": "Özellikle görevli olduğunuz derslik bilgisini buradan kontrol ederek sınav günü koordinasyonunuzu kolayca sağlayabilirsiniz." },
+        { "start": 26, "text": "Programınızı dijital ortamda saklamak veya fiziksel bir çıktı alarak yanınızda bulundurmak isterseniz, tablonun hemen üzerindeki 'Excel'e Aktar' veya 'PDF İndir' butonlarını kullanarak profesyonel listeler oluşturabilirsiniz." },
+        { "start": 42, "text": "Gözetmenlik görevlerinizi incelediyseniz, şimdi kendi verdiğiniz derslerin detaylarına bakmak için bir üstteki Derslerim paneline geçelim!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/instructor/02.png" },
+        { "start": 12, "src": "/static/onboarding/instructor/02_1.png" },
+        { "start": 13, "src": "/static/onboarding/instructor/02_2.png" },
+        { "start": 14, "src": "/static/onboarding/instructor/02_3.png" },
+        { "start": 15, "src": "/static/onboarding/instructor/02_4.png" },
+        { "start": 19, "src": "/static/onboarding/instructor/02_5.png" },
+        { "start": 35, "src": "/static/onboarding/instructor/02_6.png" },    
+        { "start": 37, "src": "/static/onboarding/instructor/02_7.png" }
+
+      ],
+      "image": "/static/onboarding/instructor/02.png",
+      "audio": "/static/onboarding/instructor/02.mp3"
+    },
+    {
+      "title": "Derslerim",
+      "subtitles": [
+        { "start": 0, "text": "Sayfanın üst kısmında yer alan Derslerim tablosunda, bu dönem sorumlu olduğunuz tüm derslerin listesini bulabilirsiniz." },
+        { "start": 7.5, "text": "Eğer aynı içeriğe sahip bir dersi farklı bölümlere veriyorsanız, sistem bu dersleri bir grup altında toplar." },
+        { "start": 15, "text": "Bu durumda, 'Ders bilgilerini görüntülemek için tıklayınız' ibaresine basarak grubun altındaki tüm dersleri ve öğrenci sayılarını detaylıca listeleyebilirsiniz." },
+        { "start": 25.5, "text": "Tablodaki 'Detay' butonu; sınavın tarihi, saati, hangi sınıflarda yapılacağı ve görevli gözetmenler gibi tüm operasyonel bilgileri içeren bir pencere açar." },
+        { "start": 36, "text": "Eğer sınavın yapılacağı derslik kapasitesi veya öğrenci sayısı nedeniyle mevcut gözetmen kadrosunu yetersiz bulursanız, 'Ek Gözetmen Talebi' butonunu kullanabilirsiniz." },
+        { "start": 48, "text": "Bu butonla ileteceğiniz talep doğrudan Bölüm Yetkilisine ulaşacak ve gerekli görevlendirmeler için süreç başlatılacaktır." },
+        { "start": 56, "text": "Tebrikler! Öğretim Üyesi panelindeki tüm yönetim ve takip araçlarını başarıyla tanıdınız." }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/instructor/03.png" },
+        { "start": 7.5, "src": "/static/onboarding/instructor/03_2.png" },
+        { "start": 25.5, "src": "/static/onboarding/instructor/03_3.png" },
+        { "start": 30, "src": "/static/onboarding/instructor/03_4.png" },
+        { "start": 36, "src": "/static/onboarding/instructor/03_5.png" },
+        { "start": 40, "src": "/static/onboarding/instructor/03_6.png" },
+        { "start": 43, "src": "/static/onboarding/instructor/03_7.png" },
+        { "start": 46, "src": "/static/onboarding/instructor/03_8.png" },
+        { "start": 56, "src": "/static/onboarding/instructor/03.png" }
+      ],
+      "image": "/static/onboarding/instructor/03.png",
+      "audio": "/static/onboarding/instructor/03.mp3"
+    }
+  ]
+}

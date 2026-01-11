@@ -1,0 +1,129 @@
+{
+  "pages": [
+    {
+      "title": "Programa Hoş Geldiniz",
+      "subtitles": [
+        { "start": 0, "text": "Merhaba! Üniversitemizin sınav programı yönetim platformuna hoş geldiniz." },
+        { "start": 4, "text": "Ben dijital asistanınızım." },
+        { "start": 7, "text": "Bu sistem, sınav tarihlerini belirlerken yaşanabilecek çakışmaları en aza indirmek ve hem akademik kadro hem de öğrenciler için en verimli takvimi oluşturmak amacıyla tasarlandı." },
+        { "start": 18, "text": "Şimdi sizi, sistemdeki rolünüze göre hazırladığım kısa bir tura çıkaracağım." },
+        { "start": 22, "text": "Hazırsanız başlayalım!" }
+      ],
+      "image": "/static/onboarding/admin/01.png",
+      "audio": "/static/onboarding/admin/01.mp3"
+    },
+    {
+      "title": "Fakülteler",
+      "subtitles": [
+        { "start": 0, "text": "Şu anda Yapı Yönetimi sekmesindeyiz." },
+        { "start": 2.5, "text": "Bu alan, üniversitemizin akademik iskeletini oluşturduğumuz merkezdir." },
+        { "start": 7, "text": "Ekranın sol tarafında yer alan 'Fakülteler' panelinden, sistemde kayıtlı olan mevcut fakülteleri listeleyebilir; ihtiyaç halinde yeni bir fakülte ekleyebilir veya mevcut olanları düzenleyebilirsiniz." },
+        { "start": 19, "text": "Unutmayın, burada yapacağınız tanımlamalar, sınav programı oluşturulurken kullanılacak olan temel birimlerdir." },
+        { "start": 27, "text": "Hazırsanız, bir sonraki adımda bölüm tanımlamalarına göz atalım!" }
+      ],
+      "image": "/static/onboarding/admin/02.png",
+      "audio": "/static/onboarding/admin/02.mp3"
+    },
+    {
+      "title": "Bölümler",
+      "subtitles": [
+        { "start": 0, "text": "Şimdi de ekranın sağ tarafına, yani 'Bölüm Yönetimi' alanına odaklanalım." },
+        { "start": 5, "text": "Burada, daha önce oluşturduğunuz fakültelere bağlı alt bölümleri tanımlayabilirsiniz." },
+        { "start": 10, "text": "'Bölüm Ekle' formunu kullanarak bölüm adını girip ilgili fakülteyi seçmeniz yeterli olacaktır." },
+        { "start": 16, "text": "Hemen altında yer alan arama ve liste alanı ise, kayıtlı bölümlerinizi hızla bulmanızı ve yönetmenizi sağlar." },
+        { "start": 24, "text": "Sınav programı çakışmalarını önlemek için bölümlerin doğru fakültelerle eşleştiğinden emin olun." },
+        { "start": 30, "text": "Bölüm tanımlamalarınız bittiyse, yukarıdaki butonların işlevlerini anlatmaya geçebiliriz!" }
+      ],
+      "image": "/static/onboarding/admin/03.png",
+      "audio": "/static/onboarding/admin/03.mp3"
+    },
+    {
+      "title": "Yapı Yönetimi Butonları",
+      "subtitles": [
+        { "start": 0, "text": "Şimdi üst paneldeki butonlara göz atalım." },
+        { "start": 3, "text": "Bölüm Yetkilisi Oluştur butonu ile fakültelere özel yöneticiler atayabilirsiniz. Bu yetkililer, kendi bölümlerinin tüm yerel ayarlarını yönetme yetkisine sahip olacaklardır." },
+        { "start": 14, "text": "Hemen yanındaki Sınıf Listelerini Yükle butonu ise veri girişini saniyeler içinde yapmanızı sağlar. Elinizdeki Excel dosyasını seçerek; dersin fakülte, bölüm, öğretim üyesi ve öğrenci listesi gibi tüm bilgilerini tek bir hamleyle sisteme aktarabilirsiniz." },
+        { "start": 30, "text": "Temel kurulumlar bittiyse, bir sonraki adımda derslik tanımlamalarına geçebiliriz!" }
+      ],
+      "image": "/static/onboarding/admin/04.png",
+      "audio": "/static/onboarding/admin/04.mp3"
+    },
+    {
+      "title": "Derslik Tabloları",
+      "subtitles": [
+        { "start": 0, "text": "Şimdi derslik yönetimi bölümündeyiz." },
+        { "start": 3, "text": "Sayfanın alt kısmında yer alan bu tabloda, sisteme kayıtlı tüm dersliklerin detaylı dökümünü görebilirsiniz." },
+        { "start": 9, "text": "Her bir derslik için belirlenen kapasite, bulunduğu blok ve sınav planlamasında kritik rol oynayan yakın derslikler gibi bilgileri buradan takip edebilirsiniz." },
+        { "start": 19, "text": "Ayrıca, dersliğin sınav için hazır olup olmadığını 'Uygun' sütunundan kontrol edebilir; ihtiyaç duyduğunuzda 'Düzenle' butonuyla bilgileri güncelleyebilir veya 'Sil' seçeneğiyle listeden kaldırabilirsiniz." },
+        { "start": 34, "text": "Mevcut listeyi incelediyseniz, şimdi bir üst bölüme geçerek sisteme nasıl manuel olarak yeni bir derslik tanımlayacağımıza bakalım!" }
+      ],
+      "image": "/static/onboarding/admin/05.png",
+      "audio": "/static/onboarding/admin/05.mp3"
+    },
+    {
+      "title": "Manuel Derslik Ekleme",
+      "subtitles": [
+        { "start": 0, "text": "Tablonun hemen üzerinde yer alan bu panel, sisteme manuel veri girişi yapmanıza olanak tanır." },
+        { "start": 6, "text": "Derslik Adı, Kapasite ve bulunduğu Blok bilgilerini girerek yeni bir sınav alanı tanımlayabilirsiniz." },
+        { "start": 12, "text": "Özellikle 'Yakın Derslikler' kısmına gireceğiniz bilgiler, sistemin akıllı yerleştirme yapmasına yardımcı olur." },
+        { "start": 19, "text": "Gerekli bilgileri doldurduktan sonra 'Ekle' butonu ile yeni dersliği listenize dahil edebilir;" },
+        { "start": 25, "text": "mevcut bir dersliği düzenlemek istediğinizde ise bilgileri bu alana çağırarak güncelleyebilirsiniz." },
+        { "start": 32, "text": "Şimdi, çok daha hızlı veri girişi yapmanızı sağlayacak olan en üstteki butona göz atalım!" }
+      ],
+      "image": "/static/onboarding/admin/06.png",
+      "audio": "/static/onboarding/admin/06.mp3"
+    },
+    {
+      "title": "Derslik Yönetimi Butonları",
+      "subtitles": [
+        { "start": 0, "text": "Derslik yönetimini çok daha hızlı hale getiren üst paneldeki butonumuza göz atalım." },
+        { "start": 5, "text": "Derslik Yükle butonu, sisteme toplu veri aktarımı yapmanız için tasarlanmıştır." },
+        { "start": 11, "text": "Bu araç sayesinde; dersliklerin kapasite bilgilerini ve yakın derslik listelerini ayrı ayrı hazırladığınız Excel dosyalarıyla saniyeler içinde içeri aktarabilirsiniz." },
+        { "start": 21, "text": "Böylece manuel girişle vakit kaybetmeden tüm derslikleri tek seferde güncelleyebilirsiniz." },
+        { "start": 28, "text": "Hemen yanındaki Sınav Yapılabilecek Derslikler butonu ise tek bir tıklamayla sistemde o an sınav yapmaya uygun ve aktif durumda olan tüm derslikleri listeleyerek genel durumu kontrol etmenize olanak sağlar." },
+        { "start": 41.5, "text": "Veri hazırlıklarımız tamamlandığına göre, artık bölüm yetkilileri paneline geçmeye hazırız!" }
+      ],
+      "image": "/static/onboarding/admin/07.png",
+      "audio": "/static/onboarding/admin/07.mp3"
+    },
+    {
+      "title": "Bölüm Yetkilileri",
+      "subtitles": [
+        { "start": 0, "text": "Bölüm Yetkilileri sekmesine hoş geldiniz." },
+        { "start": 3, "text": "Bu panelde, sistemdeki kullanıcıları belirli bölümlere yönetici olarak atayabilirsiniz." },
+        { "start": 8, "text": "Üst kısımdaki 'Bölüm Seç' ve 'Kullanıcı Seç' menülerini kullanarak eşleştirmeyi yapabilir, 'Ata' butonu ile işlemi tamamlayabilirsiniz." },
+        { "start": 16.5, "text": "Alt taraftaki tabloda ise mevcut atamaları; hangi bölümün hangi fakülteye bağlı olduğunu ve o bölümden kimin yetkili olduğunu anlık olarak takip edebilirsiniz." },
+        { "start": 28, "text": "Bu sayede her bölümün kendi sınav planlamasından sorumlu kişileri net bir şekilde belirlemiş olursunuz." },
+        { "start": 33.5, "text": "Yetkilendirme işlemleri tamamsa, artık en can alıcı nokta olan sınav takvimi oluşturma adımına geçebiliriz!" }
+      ],
+      "image": "/static/onboarding/admin/08.png",
+      "audio": "/static/onboarding/admin/08.mp3"
+    },
+    {
+      "title": "Sınav Programı",
+      "subtitles": [
+        { "start": 0, "text": "Sistemimizin en güçlü özelliği olan Sınav Programı oluşturma paneline hoş geldiniz." },
+        { "start": 5, "text": "Üst kısımda yer alan 'Otomatik Planlama Başlat' butonu, sisteme girdiğiniz tüm verileri;" },
+        { "start": 11, "text": "yani derslik kapasitelerini, öğretim üyesi uygunluklarını ve öğrenci çakışmalarını analiz ederek en ideal sınav takvimini saniyeler içinde hazırlar." },
+        { "start": 21, "text": "Hazırlanan bu programı hemen aşağıdaki detaylı tabloda; tarih, saat, ders adı ve görevli gözetmen bilgileriyle birlikte inceleyebilirsiniz." },
+        { "start": 30, "text": "Oluşturulan takvimi kurum dışıyla paylaşmak veya arşivlemek isterseniz, 'Excel'e Aktar' veya 'PDF İndir' butonlarını kullanarak profesyonel çıktılar alabilirsiniz." },
+        { "start": 41.5, "text": "Hazırsanız son olarak kullanıcı listeleri paneline göz atalım." }
+      ],
+      "image": "/static/onboarding/admin/09.png",
+      "audio": "/static/onboarding/admin/09.mp3"
+    },
+    {
+      "title": "Kullanıcı Listeleri",
+      "subtitles": [
+        { "start": 0, "text": "Sistemin son durağı olan Kullanıcı Listeleri sekmesine hoş geldiniz." },
+        { "start": 4, "text": "Bu panel, sınav sürecine dahil olan tüm kullanıcıların merkezi yönetim alanıdır." },
+        { "start": 9, "text": "Üst kısımdaki sekmeleri kullanarak; Bölüm Yetkilileri, Öğretim Üyeleri ve Öğrenciler arasında hızlıca geçiş yapabilir, arama çubuğu sayesinde istediğiniz kullanıcıya ad veya numara üzerinden saniyeler içinde ulaşabilirsiniz." },
+        { "start": 25, "text": "Alt taraftaki tabloda ise her bir kullanıcının bağlı olduğu bölümü ve sistem ID'sini görebilir; 'Düzenle' butonu ile gerekli güncellemeleri anında gerçekleştirebilirsiniz." },
+        { "start": 36, "text": "Tüm veri trafiğini buradan kontrol ederek sınav güvenliğini ve koordinasyonunu eksiksiz bir şekilde tamamlamış olursunuz." },
+        { "start": 44, "text": "Tebrikler, tüm sistemi başarıyla tanıdınız! Şimdi kendi sınav programınızı yönetmeye hazırsınız." }
+      ],
+      "image": "/static/onboarding/admin/10.png",
+      "audio": "/static/onboarding/admin/10.mp3"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "pages": [
+    {
+      "title": "Programa Hoş Geldiniz",
+      "subtitles": [
+        { "start": 0, "text": "Merhaba, sınav yönetim sistemine hoş geldin!" },
+        { "start": 3, "text": "Bu panel, sınav dönemini en düzenli şekilde takip edebilmen ve sınav programına kolayca ulaşabilmen için tasarlandı." },
+        { "start": 11, "text": "Buradan, kayıtlı olduğun dersleri kontrol edebilir ve sana özel hazırlanan sınav takvimini anlık olarak görüntüleyebilirsin." },
+        { "start": 18, "text": "Karmaşık listeler arasında kaybolmadan, hangi sınavının ne zaman ve nerede olduğunu saniyeler içinde öğrenmen mümkün." },
+        { "start": 26, "text": "Şimdi, Kayıtlı Olduğum Dersler bölümüyle turumuza başlayalım!" }
+      ],
+      "image": "/static/onboarding/student/01.png",
+      "audio": "/static/onboarding/student/01.mp3"
+    },
+    {
+      "title": "Kayıtlı Olduğum Dersler",
+      "subtitles": [
+        { "start": 0, "text": "Panelin üst kısmında yer alan Kayıtlı Olduğum Dersler tablosu, bu dönem aktif olarak aldığın tüm dersleri bir arada görmeni sağlar." },
+        { "start": 8, "text": "Bu tabloda her dersin adını ve dersi veren Öğretim Üyesi bilgisini kontrol edebilirsin." },
+        { "start": 14, "text": "Ayrıca 'Sınav Var mı?' sütununa bakarak, hangi derslerin merkezi sınav programına dahil edildiğini ve sınav planlamasının yapıldığını anlık olarak takip edebilirsin." },
+        { "start": 25, "text": "Buradaki liste, senin kişisel sınav takviminin temelini oluşturur." },
+        { "start": 31, "text": "Eğer tüm derslerin burada eksiksiz görünüyorsa, şimdi sınav tarihlerini ve yerlerini incelemek için bir alt bölüme geçebiliriz!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/student/02.png" },
+        { "start": 11, "src": "/static/onboarding/student/02_02.png" },
+        { "start": 12, "src": "/static/onboarding/student/02_03.png" },
+        { "start": 14, "src": "/static/onboarding/student/02_04.png" },
+        { "start": 25, "src": "/static/onboarding/student/02.png" }
+      ],
+      "audio": "/static/onboarding/student/02.mp3"
+    },
+    {
+      "title": "Sınav Programım",
+      "subtitles": [
+        { "start": 0, "text": "Kayıtlı olduğun derslerin sınav detaylarına ulaşabileceğin Sınav Programım bölümündeyiz." },
+        { "start": 5, "text": "Sayfanın alt kısmında yer alan bu tabloda; her sınavın tarihini, başlangıç ve bitiş saatlerini ve sınavın gerçekleşeceği derslik bilgisini görebilirsin." },
+        { "start": 15, "text": "Bu tablo tamamen sana özeldir ve sadece senin kayıtlı olduğun derslerin sınav bilgilerini içerir." },
+        { "start": 22, "text": "Sınav takvimini yanına almak istersen, tablonun hemen üzerindeki 'Excel'e Aktar' butonunu kullanarak listeyi bilgisayarına indirebilir veya 'PDF İndir' seçeneğiyle telefonunda saklayabileceğin şık bir çıktı dosyası oluşturabilirsin." },
+        { "start": 40, "text": "Tebrikler! Öğrenci panelindeki tüm özellikleri başarıyla tanıdın." },
+        { "start": 45, "text": "Artık sınav takvimini nasıl takip edeceğini, sınav yerlerini nereden kontrol edeceğini ve programını nasıl indireceğini biliyorsun." },
+        { "start": 53, "text": "Sistemdeki bilgilerin dönem boyunca güncel kalacağını unutma; sınav günlerinde herhangi bir karışıklık yaşamamak için takvimini buradan düzenli olarak kontrol edebilirsin." },
+        { "start": 64, "text": "Yolun Açık Olsun!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/student/03.png" },
+        { "start": 10, "src": "/static/onboarding/student/03_02.png" },
+        { "start": 11, "src": "/static/onboarding/student/03_03.png" },
+        { "start": 12, "src": "/static/onboarding/student/03_04.png" },
+        { "start": 13, "src": "/static/onboarding/student/03_05.png" },
+        { "start": 14, "src": "/static/onboarding/student/03_06.png" },
+        { "start": 28, "src": "/static/onboarding/student/03_07.png" },
+        { "start": 34, "src": "/static/onboarding/student/03_08.png" },
+        { "start": 40, "src": "/static/onboarding/student/01.png" }
+      ],
+      "image": "/static/onboarding/student/03.png",
+      "audio": "/static/onboarding/student/03.mp3"
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "pages": [
+    {
+      "title": "Programa Hoş Geldiniz",
+      "subtitles": [
+        { "start": 0, "text": "Merhaba! Üniversitemizin sınav programı yönetim platformuna hoş geldiniz." },
+        { "start": 4, "text": "Ben dijital asistanınızım." },
+        { "start": 7, "text": "Bir Bölüm Yetkilisi olarak bu panel, sorumlu olduğunuz bölümlerin sınav takvimini, öğretim üyesi atamalarını ve derslik organizasyonunu en verimli şekilde yönetebilmeniz için tasarlandı." },
+        { "start": 18, "text": "Sistemimiz, karmaşık çakışmaları otomatik olarak analiz ederek sizin için en uygun taslakları hazırlar." },
+        { "start": 26, "text": "Şimdi, bölümlerinizi saniyeler içinde nasıl yapılandıracağınızı ve sınav programınızı nasıl kolayca indirebileceğinizi göstereceğim." },
+        { "start": 35, "text": "Hazırsanız, yetkili olduğunuz alanları tanıyarak başlayalım!" }
+      ],
+      "image": "/static/onboarding/department_head/01.png",
+      "audio": "/static/onboarding/department_head/01.mp3"
+    },
+    {
+      "title": "Dersler",
+      "subtitles": [
+        { "start": 0, "text": "Ders Yönetimi sayfasının alt kısmında, bölümünüze tanımlanmış olan tüm derslerin detaylı dökümünü görebilirsiniz." },
+        { "start": 8, "text": "Bu tabloda her dersin; sorumlu öğretim üyesini, kayıtlı öğrenci sayısını, sınav süresini ve sınav türünü anlık olarak takip edebilirsiniz." },
+        { "start": 18, "text": "Tablonun sağ tarafındaki işlem butonlarını kullanarak ders bilgilerini güncelleyebilir, o derse kayıtlı öğrenci listesine hızlıca göz atabilir veya ihtiyaca göre dersi sistemden kaldırabilirsiniz." },
+        { "start": 29, "text": "'Sınav' sütunundaki 'Evet' ibaresi, bu dersin sınav takvimine dahil edildiğini onaylar." },
+        { "start": 35, "text": "Mevcut listeyi incelediyseniz, şimdi bir üst bölüme geçerek sisteme nasıl manuel olarak yeni bir ders tanımlayabileceğimize bakalım!" }
+      ],
+      "image": "/static/onboarding/department_head/02.png",
+      "audio": "/static/onboarding/department_head/02.mp3"
+    },
+    {
+      "title": "Manuel Ders Ekleme",
+      "subtitles": [
+        { "start": 0, "text": "Tablonun hemen üzerinde yer alan bu bölüm, sisteme hızlıca yeni bir ders tanımlamanız veya mevcut kayıtları güncellemeniz için tasarlanmıştır." },
+        { "start": 9, "text": "Ders Adı, Öğretim Üyesi, Sınav Süresi ve Sınav Türü gibi temel bilgileri ilgili alanlara girerek dersin parametrelerini belirleyebilirsiniz." },
+        { "start": 19, "text": "Özellikle 'Sınav Var' seçeneğini aktif hale getirerek dersin otomatik planlama algoritmasına dahil edilmesini sağlarsınız." },
+        { "start": 27, "text": "Gerekli detayları doldurduktan sonra 'Ekle' butonu ile dersi anında alt taraftaki listenize dahil edebilir; hata yaptığınızda ise tablo üzerinden 'Düzenle' diyerek bilgileri bu alana geri çağırabilirsiniz." },
+        { "start": 39, "text": "Manuel kayıt işlemleri bu kadar kolay! Şimdi, yüzlerce veriyi tek seferde sisteme aktarmanızı sağlayacak Sınıf Listelerini Yükle butonunun detaylarına geçelim." }
+      ],
+      "image": "/static/onboarding/department_head/03.png",
+      "audio": "/static/onboarding/department_head/03.mp3"
+    },
+    {
+      "title": "Sınıf Listelerini Yükleme",
+      "subtitles": [
+        { "start": 0, "text": "Şimdi, veri giriş sürecini en üst hıza çıkaran Sınıf Listelerini Yükle özelliğine göz atalım." },
+        { "start": 6.5, "text": "Bu buton, elinizdeki Excel formatındaki ders listelerini saniyeler içinde sisteme aktarmanıza olanak tanır." },
+        { "start": 13, "text": "Tek tek veri girmek yerine; fakülte, bölüm, öğretim üyesi ve öğrenci bilgilerini içeren dosyayı seçerek tüm eşleşmelerin otomatik olarak yapılmasını sağlayabilirsiniz." },
+        { "start": 24, "text": "Sistem, yüklediğiniz verileri süzerek sınav planlaması için gerekli olan tüm bağlantıları anında kuracaktır." },
+        { "start": 32, "text": "Burada çok kritik bir noktayı hatırlatmak isterim: Güvenlik ve veri tutarlılığı gereği, bu araçla sadece kendi bölümünüze ait derslerin ve öğrencilerin listelerini sisteme yükleyebilirsiniz." },
+        { "start": 46.5, "text": "Kendi yetki alanınız dışındaki bölümler için veri girişi yapılmasına sistem izin vermeyecektir." },
+        { "start": 52, "text": "Verilerimizi bu şekilde topluca yükledikten sonra, şimdi bu listelerin sistemde nasıl göründüğünü ve kullanıcı detaylarını incelemek için Kullanıcılar sayfasına geçelim!" }
+      ],
+      "image": "/static/onboarding/department_head/04.png",
+      "audio": "/static/onboarding/department_head/04.mp3"
+    },
+    {
+      "title": "Kullanıcılar Tablosu",
+      "subtitles": [
+        { "start": 0, "text": "Kullanıcı yönetimi panelinde, doğrudan kendi bölümünüze bağlı olan akademik kadroyu ve öğrenci listelerini eksiksiz bir şekilde görebilirsiniz." },
+        { "start": 9, "text": "Sayfanın sol tarafında yer alan Öğretim Üyeleri listesinden hocalarınızın kullanıcı adlarını kontrol edebilir, sağ taraftaki Öğrenciler listesinden ise bölümünüze kayıtlı tüm öğrencilerin numaralarına ve bilgilerine ulaşabilirsiniz." },
+        { "start": 26, "text": "Arama çubuğunu kullanarak geniş listeler içerisinde spesifik bir kullanıcıyı saniyeler içinde bulmanız mümkündür." },
+        { "start": 33, "text": "Tablodaki 'Düzenle' butonu ile kullanıcı bilgilerinde gerekli güncellemeleri yapabilir veya 'Sil' seçeneğiyle yetki alanınızdaki kayıtları yönetebilirsiniz." },
+        { "start": 43, "text": "şimdi üst kısımdaki 'Excel'den Kullanıcı Yükle' ve 'Yeni Kullanıcı Oluştur' butonlarıyla devam edebiliriz!" }
+      ],
+      "image": "/static/onboarding/department_head/05.png",
+      "audio": "/static/onboarding/department_head/05.mp3"
+    },
+    {
+      "title": "Kullanıcı Ekleme Yöntemleri",
+      "subtitles": [
+        { "start": 0, "text": "Bölüm listelerinizi oluştururken kullanabileceğiniz iki pratik yöntemimiz mevcut." },
+        { "start": 5, "text": "Eğer tek bir kişiyi sisteme dahil etmeniz gerekiyorsa, 'Yeni Kullanıcı Oluştur' butonu ile isim, numara ve rol bilgilerini girerek hızlıca kayıt açabilirsiniz." },
+        { "start": 16, "text": "Ancak dönem başlarında olduğu gibi çok sayıda veriyi aktarmanız gerektiğinde, 'Excel'den Kullanıcı Yükle' özelliği yardımınıza yetişir." },
+        { "start": 25, "text": "Bu butona tıkladığınızda, önceden hazırladığınız listeyi seçerek yüzlerce öğrenci veya öğretim üyesini saniyeler içinde yetki alanınıza dahil edebilirsiniz." },
+        { "start": 35, "text": "Kullanıcı listelerimizi bu yöntemlerle eksiksiz hale getirdiysek, şimdi planlamanın bir sonraki aşaması olan Ders Kayıt detaylarına geçebiliriz!" }
+      ],
+      "image": "/static/onboarding/department_head/06.png",
+      "audio": "/static/onboarding/department_head/06.mp3"
+    },
+    {
+      "title": "Ders Kayıt",
+      "subtitles": [
+        { "start": 0, "text": "Şimdi, öğrencilerimiz ile derslerin eşleştiği Ders Kayıt bölümüne göz atalım." },
+        { "start": 5, "text": "Bu panelde, bölümünüzdeki öğrencilerin hangi derslere kayıtlı olduğunu detaylı bir şekilde görebilirsiniz." },
+        { "start": 12, "text": "Arama özelliğini kullanarak istediğiniz öğrenciyi hızlıca bulabilir ve mevcut ders yükünü anlık olarak inceleyebilirsiniz." },
+        { "start": 20, "text": "Eğer bir öğrencinin farklı bir derse daha kaydı gerekiyorsa, kullanıcı dostu arayüzümüz üzerinden yeni ders atamalarını saniyeler içinde gerçekleştirebilirsiniz." },
+        { "start": 30, "text": "Sınav programı oluşturulurken sistemin öğrenci çakışmalarını doğru hesaplayabilmesi için bu kayıtların güncelliği büyük önem taşıyor." },
+        { "start": 39, "text": "Öğrenci-ders eşleşmelerimiz tamamsa, planlamanın bir sonraki aşaması olan Öğretim Üyesi Müsaitlikleri sekmesine geçerek devam edebiliriz!" }
+      ],
+      "image": "/static/onboarding/department_head/07.png",
+      "audio": "/static/onboarding/department_head/07.mp3"
+    },
+    {
+      "title": "Müsaitlik Yönetimi",
+      "subtitles": [
+        { "start": 0, "text": "Planlamamızın en kritik adımlarından biri olan Müsaitlik Yönetimi sayfasına hoş geldiniz." },
+        { "start": 6, "text": "Bu panelde, sadece kendi bölümünüze ait öğretim üyelerini listeleyebilir ve her bir hocamızın haftalık çalışma düzenini sisteme tanıtabilirsiniz." },
+        { "start": 16, "text": "Sağ tarafta yer alan haftalık takvimde; yeşil işaretli günler hocamızın üniversitede olduğu ve sınav yapılabilecek çalışma günlerini temsil eder." },
+        { "start": 26, "text": "Siyah ve işaretsiz olan günler ise hocamızın izinli veya okul dışında olduğu, dolayısıyla sınav planlanamayacak günleri ifade eder." },
+        { "start": 35, "text": "Sınav programının öğretim üyelerimizin programıyla tam uyumlu olması için bu ayarları doğru kaydetmeniz büyük önem taşıyor." },
+        { "start": 43, "text": "Müsaitlik tanımlamalarımız tamamsa, şimdi bölümünüzün son sınav takvimini gözden geçirmek üzere Sınav Programı inceleme sayfasına geçebiliriz!" }
+      ],
+      "image": "/static/onboarding/department_head/08.png",
+      "audio": "/static/onboarding/department_head/08.mp3"
+    },
+    {
+      "title": "Sınav Programı",
+      "subtitles": [
+        { "start": 0, "text": "Son olarak, bölümünüz için hazırlanan taslağı inceleyebileceğiniz Sınav Programı sayfasındayız." },
+        { "start": 7, "text": "Bu tabloda, sadece yetkili olduğunuz bölüme ait tüm sınavları; tarih, saat ve görevli öğretim üyesi bilgileriyle birlikte kronolojik olarak görebilirsiniz." },
+        { "start": 18, "text": "Her dersin yanındaki 'Detay' butonuna tıkladığınızda açılan pencere üzerinden, sınavın hangi sınıflarda yapılacağını, görevli gözetmenleri ve sınava girecek öğrencilerin tam listesini detaylıca kontrol edebilirsiniz." },
+        { "start": 31, "text": "İncelemeniz bittiyse, üstteki butonları kullanarak programı Excel'e aktarabilir veya kurumsal paylaşım için PDF olarak indirebilirsiniz." },
+        { "start": 41, "text": "Bu sınav listesini incelerken bazı durumlarda mavi renkte bildirimler alabilirsiniz. Şimdi bunların ne anlama geldiğini öğrenelim!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/department_head/09.png" },
+        { "start": 18, "src": "/static/onboarding/department_head/09_2.png" },
+        { "start": 31, "src": "/static/onboarding/department_head/09.png" }
+      ],
+      "image": "/static/onboarding/department_head/09.png",
+      "audio": "/static/onboarding/department_head/09.mp3"
+    },
+    {
+      "title": "Gözetmen Ataması Uyarısı",
+      "subtitles": [
+        { "start": 0, "text": "Sınav programını incelerken sayfanın üst kısmında 'Gözetmen ataması bekleyen sınavları görüntülemek için tıklayın' yazılı mavi bir uyarı bandı görebilirsiniz." },
+        { "start": 10, "text": "Bu bildirim, sistemin otomatik planlama sırasında bir veya birden fazla ders için uygun gözetmen bulamadığını ve bu boşlukları doldurmak amacıyla geçici olarak 'Gözetmen2' gibi hayali atamalar gerçekleştirdiğini ifade eder." },
+        { "start": 26, "text": "Sınavların sorunsuz uygulanabilmesi için bu derslere gerçek birer gözetmen atamanız gerekmektedir." },
+        { "start": 32, "text": "Mavi banda tıkladığınızda açılan 'Gözetmen Ataması Bekleyen Sınavlar' penceresinde, ilgili dersleri ve hayali gözetmenleri bir arada görebilir, 'Yeni İsim' alanına uygun hocamızın adını yazarak 'Kaydet' butonu ile atamayı kesinleştirebilirsiniz." },
+        { "start": 48, "text": "Tüm eksiklikler giderildiğinde mavi uyarı bandı otomatik olarak kaybolacaktır." },
+        { "start": 54, "text": "Şimdi, sistemdeki bir diğer önemli bilgilendirme türüne göz atmak için bir sonraki bildirime geçelim!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/department_head/10.png" },
+        { "start": 15, "src": "/static/onboarding/department_head/10_2.png" }
+      ],
+      "image": "/static/onboarding/department_head/10.png",
+      "audio": "/static/onboarding/department_head/10.mp3"
+    },
+    {
+      "title": "Ek Gözetmen Talebi",
+      "subtitles": [
+        { "start": 0, "text": "Sistemdeki son bildirim türü olan 'Ek gözetmen talebi var' uyarısını inceleyelim." },
+        { "start": 5.5, "text": "Bazı durumlarda, sınavdan sorumlu öğretim üyeleri sınıf kapasitesi veya sınav içeriği nedeniyle ek gözetmene ihtiyaç duyabilir ve size bir talep gönderebilir." },
+        { "start": 15.5, "text": "Bu mavi banda tıkladığınızda; talebin hangi sınav ve derslik için yapıldığını detaylıca görebilirsiniz." },
+        { "start": 23, "text": "Gelen talebi değerlendirirken, sistemde kayıtlı ve müsait olan öğretim üyeleri arasından seçim yaparak 'Ata' butonuna basabilir veya sistemde henüz kayıtlı olmayan bir ismi manuel girerek 'Oluştur ve Ata' seçeneğini kullanabilirsiniz." },
+        { "start": 38, "text": "Eğer şartlar uygun değilse, 'Reddet' butonu ile talebi sonlandırabilirsiniz." },
+        { "start": 44, "text": "İşleminiz tamamlandığında bildirim bandı güncellenecek ve atama kesinleşecektir." },
+        { "start": 49, "text": "Tebrikler! Bölüm Yetkilisi olarak sistemdeki tüm yönetim ve denetim mekanizmalarını başarıyla tanıdınız." },
+        { "start": 56, "text": "Artık sınav süreçlerinizi çok daha hızlı ve hatasız bir şekilde yönetmeye hazırsınız." },
+        { "start": 62, "text": "İyi çalışmalar ve başarılı bir sınav dönemi dilerim!" }
+      ],
+      "images": [
+        { "start": 0, "src": "/static/onboarding/department_head/11.png" },
+        { "start": 15, "src": "/static/onboarding/department_head/11_2.png" },
+        { "start": 20, "src": "/static/onboarding/department_head/11_3.png" }
+      ],
+      "image": "/static/onboarding/department_head/11.png",
+      "audio": "/static/onboarding/department_head/11.mp3"
+    }
+  ]
+}
