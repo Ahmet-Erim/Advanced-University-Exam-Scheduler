@@ -288,6 +288,9 @@ def init_db():
 			exam_type ENUM('yazili','uygulama','proje','diger') DEFAULT 'yazili',
 			exam_exists TINYINT(1) NOT NULL DEFAULT 1,
 			special_notes TEXT NULL,
+			assigned_classroom_id INT NULL,
+			FOREIGN KEY (assigned_classroom_id) REFERENCES classrooms(id)
+				ON DELETE SET NULL ON UPDATE CASCADE,
 			FOREIGN KEY (department_id) REFERENCES departments(id)
 				ON DELETE CASCADE ON UPDATE CASCADE,
 			FOREIGN KEY (instructor_id) REFERENCES instructors(id)
@@ -315,6 +318,13 @@ def init_db():
 			MODIFY COLUMN exam_duration VARCHAR(10) DEFAULT '60'
 			"""
 		)
+	except mysql.connector.Error:
+		pass
+
+	# assigned_classroom_id kolonu yoksa ekle.
+	try:
+		cur.execute("ALTER TABLE courses ADD COLUMN assigned_classroom_id INT NULL")
+		cur.execute("ALTER TABLE courses ADD CONSTRAINT fk_courses_assigned_classroom FOREIGN KEY (assigned_classroom_id) REFERENCES classrooms(id) ON DELETE SET NULL ON UPDATE CASCADE")
 	except mysql.connector.Error:
 		pass
 
@@ -2056,8 +2066,10 @@ def schedule_exams(start_date: date, end_date: date, exam_kind: str = "donem_son
 		return busy
 
 	# 1. Derslikleri Kapasiteye Göre Al
-	cur.execute("SELECT id, name, capacity, nearby_classrooms FROM classrooms WHERE is_available = 1 ORDER BY capacity ASC")
-	classrooms = cur.fetchall()
+	cur.execute("SELECT id, name, capacity, nearby_classrooms, is_available FROM classrooms ORDER BY capacity ASC")
+	all_classrooms = cur.fetchall()
+	# Otomatik dağıtım havuzu için sadece uygun olanları filtrele
+	classrooms = [r for r in all_classrooms if r['is_available']]
 
 	# Derslik komşuluk haritası (id -> set(id))
 	# Not: `nearby_classrooms` alanı isim tabanlı tutulduğu için önce isim->id eşleştiririz.
@@ -2490,22 +2502,41 @@ def schedule_exams(start_date: date, end_date: date, exam_kind: str = "donem_son
 						r for r in classrooms if r["id"] not in global_busy_rooms and r["id"] not in temp_used_rooms
 					]
 
-					preferred_ids = None
-					random_fallback = False
-					if _group_has_multiple_departments and _temp_group_assigned_room_ids:
-						preferred_ids = set()
-						for _aid in _temp_group_assigned_room_ids:
-							preferred_ids.update(_neighbors_by_id.get(int(_aid), set()))
-						preferred_ids.difference_update(global_busy_rooms)
-						preferred_ids.difference_update(temp_used_rooms)
-						random_fallback = not bool(preferred_ids)
+					assigned_room_id = c.get("assigned_classroom_id")
+					needed_rooms = None
 
-					needed_rooms = _select_rooms_with_adj_preference(
-						available_now,
-						c["student_count"] or 0,
-						preferred_room_ids=preferred_ids,
-						random_when_no_preferred=random_fallback,
-					)
+					if assigned_room_id:
+						# Ders için özel atanmış bir derslik varsa onu kullanmaya çalış
+						target_room = next((r for r in all_classrooms if r["id"] == assigned_room_id), None)
+						if not target_room:
+							add_issue(c, "error", "assigned_room_unavailable", f"Atanan derslik (ID: {assigned_room_id}) sistemde mevcut değil veya sınav için uygun değil.")
+							group_possible = False
+							break
+						
+						if target_room["id"] in global_busy_rooms or target_room["id"] in temp_used_rooms:
+							# Derslik dolu
+							group_possible = False
+							break
+						
+						needed_rooms = [target_room]
+					else:
+						preferred_ids = None
+						random_fallback = False
+						if _group_has_multiple_departments and _temp_group_assigned_room_ids:
+							preferred_ids = set()
+							for _aid in _temp_group_assigned_room_ids:
+								preferred_ids.update(_neighbors_by_id.get(int(_aid), set()))
+							preferred_ids.difference_update(global_busy_rooms)
+							preferred_ids.difference_update(temp_used_rooms)
+							random_fallback = not bool(preferred_ids)
+
+						needed_rooms = _select_rooms_with_adj_preference(
+							available_now,
+							c["student_count"] or 0,
+							preferred_room_ids=preferred_ids,
+							random_when_no_preferred=random_fallback,
+						)
+				
 					if not needed_rooms:
 						try:
 							required_students = int(c.get("student_count") or 0)
@@ -2554,23 +2585,33 @@ def schedule_exams(start_date: date, end_date: date, exam_kind: str = "donem_son
 
 					# Önce tüm derslikleri belirle
 					for c in _group_for_room_selection:
-						avail_rooms = [r for r in classrooms if r["id"] not in current_rooms_in_group]
+						assigned_room_id = c.get("assigned_classroom_id")
+						assigned = None
 
-						preferred_ids = None
-						random_fallback = False
-						if _group_has_multiple_departments and _group_assigned_room_ids:
-							preferred_ids = set()
-							for _aid in _group_assigned_room_ids:
-								preferred_ids.update(_neighbors_by_id.get(int(_aid), set()))
-							preferred_ids.difference_update(current_rooms_in_group)
-							random_fallback = not bool(preferred_ids)
+						if assigned_room_id:
+							# Özel atanmış derslik varsa onu kullan (all_classrooms içinde ara çünkü is_available=0 olabilir)
+							target_room = next((r for r in all_classrooms if r["id"] == assigned_room_id), None)
+							if target_room:
+								assigned = [target_room]
 
-						assigned = _select_rooms_with_adj_preference(
-							avail_rooms,
-							c["student_count"] or 0,
-							preferred_room_ids=preferred_ids,
-							random_when_no_preferred=random_fallback,
-						)
+						if not assigned:
+							avail_rooms = [r for r in classrooms if r["id"] not in current_rooms_in_group]
+
+							preferred_ids = None
+							random_fallback = False
+							if _group_has_multiple_departments and _group_assigned_room_ids:
+								preferred_ids = set()
+								for _aid in _group_assigned_room_ids:
+									preferred_ids.update(_neighbors_by_id.get(int(_aid), set()))
+								preferred_ids.difference_update(current_rooms_in_group)
+								random_fallback = not bool(preferred_ids)
+
+							assigned = _select_rooms_with_adj_preference(
+								avail_rooms,
+								c["student_count"] or 0,
+								preferred_room_ids=preferred_ids,
+								random_when_no_preferred=random_fallback,
+							)
 						group_assignments[c["id"]] = assigned
 						total_classes_in_group += len(assigned)
 						for r in assigned:
@@ -2615,7 +2656,7 @@ def schedule_exams(start_date: date, end_date: date, exam_kind: str = "donem_son
 								potential = [
 									i
 									for i in all_real_instructors
-									if i["id"] != c["instructor_id"] and i["id"] not in busy_staff
+									if i["id"] != c["instructor_id"] and i["id"] not in busy_staff and is_inst_available(i["id"], day_name, start_t, end_t)
 								]
 								if potential:
 									inv_id = potential[0]["id"]
@@ -3185,6 +3226,8 @@ def run_schedule():
 				cur.execute("DELETE FROM exam_classrooms")
 				cur.execute("DELETE FROM exam_invigilators")
 				cur.execute("DELETE FROM exams")
+				# Sanal gözetmenleri temizle (ders vermeyenler)
+				cur.execute("DELETE i FROM instructors i LEFT JOIN courses c ON i.id = c.instructor_id WHERE i.is_virtual = 1 AND c.id IS NULL")
 				conn.commit()
 		except Exception:
 				conn.rollback()
@@ -3460,9 +3503,9 @@ def bolum_panel():
 		cur.execute(
 				"""
 				SELECT c.id, c.name, c.student_count, c.exam_duration, c.exam_type,
-				       d.name AS department_name,
-				       i.full_name AS instructor_name,
-				       c.exam_exists
+					   d.name AS department_name,
+					   i.full_name AS instructor_name,
+					   c.exam_exists
 				FROM courses c
 				JOIN departments d ON c.department_id = d.id
 				JOIN instructors i ON c.instructor_id = i.id
@@ -3524,11 +3567,11 @@ def export_exam_schedule():
 
 		query = """
 		SELECT e.exam_date, e.start_time, e.end_time, e.exam_type,
-		       c.name AS course_name,
-		       GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
-		       d.name AS department_name,
-		       f.name AS faculty_name,
-		       GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
+			   c.name AS course_name,
+			   GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
+			   d.name AS department_name,
+			   f.name AS faculty_name,
+			   GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
 		FROM exams e
 		JOIN courses c ON e.course_id = c.id
 		JOIN instructors i ON c.instructor_id = i.id
@@ -3841,11 +3884,11 @@ def export_exam_schedule_pdf_grid():
 
 	query = """
 	SELECT e.exam_date, e.start_time, e.end_time, e.exam_type,
-	       c.name AS course_name,
-	       GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
-	       d.name AS department_name,
-	       f.name AS faculty_name,
-	       GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
+		   c.name AS course_name,
+		   GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
+		   d.name AS department_name,
+		   f.name AS faculty_name,
+		   GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
 	FROM exams e
 	JOIN courses c ON e.course_id = c.id
 	JOIN instructors i ON c.instructor_id = i.id
@@ -4004,7 +4047,7 @@ def manage_classrooms():
 		"""Derslik listesini JSON formatında döner."""
 		conn = get_connection()
 		cur = conn.cursor(dictionary=True)
-		cur.execute("SELECT id, name, capacity, is_available, near_info, block, nearby_classrooms FROM classrooms ORDER BY name")
+		cur.execute("SELECT id, name, capacity, is_available, near_info, block, nearby_classrooms FROM classrooms WHERE NOT (capacity = 1000 AND is_available = 0) ORDER BY name")
 		classrooms = cur.fetchall()
 		cur.close()
 		conn.close()
@@ -4066,15 +4109,15 @@ def delete_classroom(classroom_id):
 def api_classrooms():
 		"""Derslikler için JSON tabanlı listeleme/ekleme API'si."""
 		if request.method == "GET":
-				conn = get_connection()
-				cur = conn.cursor(dictionary=True)
-				cur.execute(
-						"SELECT id, name, capacity, is_available, near_info, block, nearby_classrooms FROM classrooms ORDER BY name"
-				)
-				rows = cur.fetchall()
-				cur.close()
-				conn.close()
-				return jsonify(rows)
+			conn = get_connection()
+			cur = conn.cursor(dictionary=True)
+			cur.execute(
+				"SELECT id, name, capacity, is_available, near_info, block, nearby_classrooms FROM classrooms WHERE NOT (capacity = 1000 AND is_available = 0) ORDER BY name"
+			)
+			rows = cur.fetchall()
+			cur.close()
+			conn.close()
+			return jsonify(rows)
 
 		# POST
 		data = request.get_json(silent=True) or {}
@@ -4262,7 +4305,7 @@ def api_admin_departments():
 		cur.execute(
 			"""
 			SELECT d.id, d.name AS department_name, d.faculty_id, f.name AS faculty_name,
-			       u.username AS official_username
+				   u.username AS official_username
 			FROM departments d
 			JOIN faculties f ON d.faculty_id = f.id
 			LEFT JOIN department_officials dof ON dof.department_id = d.id
@@ -4345,7 +4388,7 @@ def api_admin_department_officials():
 		cur.execute(
 			"""
 			SELECT dof.id, d.name, d.faculty_id, f.name AS faculty_name,
-			       u.full_name AS user_name
+				   u.full_name AS user_name
 			FROM department_officials dof
 			JOIN departments d ON dof.department_id = d.id
 			JOIN faculties f ON d.faculty_id = f.id
@@ -5431,8 +5474,8 @@ def api_bolum_update_user(edit_user_id):
 	cur.execute(
 		"""
 		SELECT u.id AS user_id, u.username, u.role,
-		       i.id AS instructor_id, i.department_id AS inst_dept,
-		       s.id AS student_id, s.department_id AS stu_dept
+			   i.id AS instructor_id, i.department_id AS inst_dept,
+			   s.id AS student_id, s.department_id AS stu_dept
 		FROM users u
 		LEFT JOIN instructors i ON i.user_id = u.id
 		LEFT JOIN students s ON s.user_id = u.id
@@ -5555,12 +5598,14 @@ def api_bolum_courses():
 		cur.execute(
 			"""
 			SELECT c.id, c.name, c.student_count, c.exam_duration, c.exam_type,
-			       c.exam_exists, c.special_notes,
-			       d.name AS department_name,
-			       i.full_name AS instructor_name, i.id AS instructor_id
+				   c.exam_exists, c.special_notes, c.assigned_classroom_id,
+				   d.name AS department_name,
+				   i.full_name AS instructor_name, i.id AS instructor_id,
+				   cl.name AS assigned_classroom_name
 			FROM courses c
 			JOIN departments d ON c.department_id = d.id
 			JOIN instructors i ON c.instructor_id = i.id
+			LEFT JOIN classrooms cl ON c.assigned_classroom_id = cl.id
 			WHERE c.department_id = %s
 			ORDER BY c.id DESC
 			""",
@@ -5616,6 +5661,55 @@ def api_bolum_courses():
 	return jsonify({"id": new_id, "name": name, "message": "Ders eklendi."}), 201
 
 
+@app.route("/api/bolum/courses/<int:course_id>/assign-classroom", methods=["POST"])
+@login_required(roles=["bolum_yetkilisi"])
+def api_bolum_course_assign_classroom(course_id):
+	"""Bölüm yetkilisi: Dersi belirli bir dersliğe ata."""
+	user_id = session.get("user_id")
+	conn = get_connection()
+	cur = conn.cursor(dictionary=True)
+
+	# Bölüm yetkilisinin bölümü
+	cur.execute(
+		"SELECT department_id FROM department_officials WHERE user_id=%s",
+		(user_id,),
+	)
+	row = cur.fetchone()
+	if not row:
+		cur.close()
+		conn.close()
+		return jsonify({"message": "Bölüm yetkilisi kaydı bulunamadı."}), 403
+
+	department_id = row["department_id"]
+	data = request.get_json(silent=True) or {}
+	classroom_name = (data.get("classroom_name") or "").strip()
+
+	# Dersin bu bölüme ait olduğunu doğrula
+	cur.execute("SELECT id FROM courses WHERE id=%s AND department_id=%s", (course_id, department_id))
+	if not cur.fetchone():
+		cur.close()
+		conn.close()
+		return jsonify({"message": "Ders bulunamadı veya yetkiniz yok."}), 404
+
+	if not classroom_name:
+		cur.execute("UPDATE courses SET assigned_classroom_id=NULL WHERE id=%s", (course_id,))
+	else:
+		# Derslik var mı kontrol et, yoksa oluştur (gizli ve yüksek kapasiteli)
+		cur.execute("SELECT id FROM classrooms WHERE name=%s", (classroom_name,))
+		row_c = cur.fetchone()
+		if row_c:
+			c_id = row_c["id"]
+		else:
+			cur.execute("INSERT INTO classrooms (name, capacity, is_available) VALUES (%s, 1000, 0)", (classroom_name,))
+			c_id = cur.lastrowid
+		cur.execute("UPDATE courses SET assigned_classroom_id=%s WHERE id=%s", (c_id, course_id))
+	conn.commit()
+	cur.close()
+	conn.close()
+	return jsonify({"message": "Derslik ataması güncellendi."})
+
+
+
 @app.route("/api/bolum/courses/<int:course_id>", methods=["PUT", "DELETE"])
 @login_required(roles=["bolum_yetkilisi"])
 def api_bolum_course_detail(course_id):
@@ -5665,7 +5759,7 @@ def api_bolum_course_detail(course_id):
 		"""
 		UPDATE courses
 		SET name=%s, instructor_id=%s, exam_duration=%s,
-		    exam_type=%s, exam_exists=%s, special_notes=%s
+			exam_type=%s, exam_exists=%s, special_notes=%s
 		WHERE id=%s AND department_id=%s
 		""",
 		(name, instructor_id, exam_duration, exam_type, exam_exists, special_notes, course_id, department_id),
@@ -5835,6 +5929,10 @@ def api_bolum_users_list():
 	)
 	instructors = cur.fetchall()
 
+	# Tüm Öğretim Üyeleri (sistemdeki herkes) - Ek gözetmen ataması için
+	cur.execute("SELECT id, full_name FROM instructors WHERE COALESCE(is_virtual, 0) = 0 ORDER BY full_name")
+	all_instructors = cur.fetchall()
+
 	# Öğrenciler
 	cur.execute(
 		"""
@@ -5900,6 +5998,7 @@ def api_bolum_users_list():
 	conn.close()
 	return jsonify({
 		"instructors": instructors,
+		"all_instructors": all_instructors,
 		"students": students,
 		"courses": courses,
 		"faculty_other_courses": faculty_other_courses,
@@ -6493,7 +6592,7 @@ def api_bolum_assign_invigilators():
 	Beklenen payload:
 	{
 	  "assignments": [
-	    {"exam_id": 1, "classroom_id": 2, "instructor_id": 10, "full_name": "Ad Soyad"}
+		{"exam_id": 1, "classroom_id": 2, "instructor_id": 10, "full_name": "Ad Soyad"}
 	  ]
 	}
 	"""
@@ -6594,8 +6693,8 @@ def api_instructor_create_additional_invigilator_request(exam_id: int):
 		cur.execute(
 			"""
 			SELECT e.id AS exam_id,
-			       c.instructor_id AS course_instructor_id,
-			       c.department_id
+				   c.instructor_id AS course_instructor_id,
+				   c.department_id
 			FROM exams e
 			JOIN courses c ON c.id = e.course_id
 			WHERE e.id = %s
@@ -6742,7 +6841,7 @@ def api_bolum_assign_additional_invigilator_request(request_id: int):
 		cur.execute(
 			"""
 			SELECT r.id, r.exam_id, r.classroom_id, r.status,
-			       e.exam_date, e.start_time, e.end_time
+				   e.exam_date, e.start_time, e.end_time
 			FROM additional_invigilator_requests r
 			JOIN exams e ON e.id = r.exam_id
 			WHERE r.id=%s AND r.department_id=%s
@@ -6783,20 +6882,10 @@ def api_bolum_assign_additional_invigilator_request(request_id: int):
 			if not instructor_id:
 				return jsonify({"message": "instructor_id veya virtual_full_name zorunludur."}), 400
 
-			cur.execute(
-				"""
-				SELECT 1
-				FROM instructors i
-				LEFT JOIN instructor_departments idp
-					ON idp.instructor_id = i.id AND idp.department_id = %s
-				WHERE i.id = %s
-				  AND (i.department_id = %s OR idp.department_id IS NOT NULL)
-				LIMIT 1
-				""",
-				(department_id, instructor_id, department_id),
-			)
+			cur.execute("SELECT id FROM instructors WHERE id=%s", (instructor_id,))
+
 			if not cur.fetchone():
-				return jsonify({"message": "Seçilen öğretim üyesi bu bölümde görevli değil."}), 400
+				return jsonify({"message": "Öğretim üyesi bulunamadı."}), 404
 
 		cur.execute(
 			"""
@@ -6914,13 +7003,13 @@ def api_exam_schedule():
 
 	query = """
 	SELECT e.id, e.exam_date, e.start_time, e.end_time, e.exam_type,
-	       c.name AS course_name,
-	       GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
-	       d.id AS department_id,
-	       d.name AS department_name,
-	       f.id AS faculty_id,
-	       f.name AS faculty_name,
-	       GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
+		   c.name AS course_name,
+		   GROUP_CONCAT(DISTINCT COALESCE(i2.full_name, i.full_name) SEPARATOR ', ') AS instructor_name,
+		   d.id AS department_id,
+		   d.name AS department_name,
+		   f.id AS faculty_id,
+		   f.name AS faculty_name,
+		   GROUP_CONCAT(DISTINCT cl.name SEPARATOR ', ') AS classroom_names
 	FROM exams e
 	JOIN courses c ON e.course_id = c.id
 	JOIN instructors i ON c.instructor_id = i.id
@@ -7018,18 +7107,18 @@ def api_exam_detail(exam_id: int):
 	cur.execute(
 		"""
 		SELECT e.id,
-		       e.exam_date,
-		       e.start_time,
-		       e.end_time,
-		       e.exam_type,
-		       c.id AS course_id,
-		       c.instructor_id AS course_instructor_id,
-		       c.name AS course_name,
-		       c.exam_duration,
-		       d.id AS department_id,
-		       d.name AS department_name,
-		       f.id AS faculty_id,
-		       f.name AS faculty_name
+			   e.exam_date,
+			   e.start_time,
+			   e.end_time,
+			   e.exam_type,
+			   c.id AS course_id,
+			   c.instructor_id AS course_instructor_id,
+			   c.name AS course_name,
+			   c.exam_duration,
+			   d.id AS department_id,
+			   d.name AS department_name,
+			   f.id AS faculty_id,
+			   f.name AS faculty_name
 		FROM exams e
 		JOIN courses c ON e.course_id = c.id
 		JOIN departments d ON c.department_id = d.id
@@ -7107,13 +7196,13 @@ def api_exam_detail(exam_id: int):
 	cur.execute(
 		"""
 		SELECT ec.classroom_id,
-		       cl.name AS classroom_name,
-		       GROUP_CONCAT(DISTINCT i.full_name SEPARATOR ', ') AS invigilators
+			   cl.name AS classroom_name,
+			   GROUP_CONCAT(DISTINCT i.full_name SEPARATOR ', ') AS invigilators
 		FROM exam_classrooms ec
 		JOIN classrooms cl ON ec.classroom_id = cl.id
 		LEFT JOIN exam_invigilators ei
-		       ON ei.exam_id = ec.exam_id
-		      AND (ei.classroom_id = ec.classroom_id OR ei.classroom_id IS NULL)
+			   ON ei.exam_id = ec.exam_id
+			  AND (ei.classroom_id = ec.classroom_id OR ei.classroom_id IS NULL)
 		LEFT JOIN instructors i ON ei.instructor_id = i.id
 		WHERE ec.exam_id = %s
 		GROUP BY ec.classroom_id, cl.name
@@ -7138,8 +7227,8 @@ def api_exam_detail(exam_id: int):
 	cur.execute(
 		"""
 		SELECT esc.classroom_id,
-		       s.id AS student_id,
-		       s.full_name
+			   s.id AS student_id,
+			   s.full_name
 		FROM exam_student_classrooms esc
 		JOIN students s ON esc.student_id = s.id
 		WHERE esc.exam_id = %s
@@ -7211,6 +7300,8 @@ def api_admin_schedule():
 			cur.execute("DELETE FROM exam_invigilators")
 			cur.execute("DELETE FROM exam_classrooms")
 			cur.execute("DELETE FROM exams")
+			# Sanal gözetmenleri temizle (ders vermeyenler)
+			cur.execute("DELETE i FROM instructors i LEFT JOIN courses c ON i.id = c.instructor_id WHERE i.is_virtual = 1 AND c.id IS NULL")
 			conn.commit()
 		finally:
 			cur.close()
@@ -7301,13 +7392,13 @@ def api_instructor_info():
 	cur.execute(
 		"""
 		SELECT c.id,
-		       c.name,
-		       c.student_count,
-		       c.exam_duration,
-		       c.exam_type,
-		       c.exam_exists,
-		       d.name AS department_name,
-		       e.id AS exam_id
+			   c.name,
+			   c.student_count,
+			   c.exam_duration,
+			   c.exam_type,
+			   c.exam_exists,
+			   d.name AS department_name,
+			   e.id AS exam_id
 		FROM courses c
 		JOIN departments d ON c.department_id = d.id
 		LEFT JOIN exams e ON e.course_id = c.id
@@ -7322,15 +7413,15 @@ def api_instructor_info():
 	cur.execute(
 		"""
 		SELECT e.id,
-		       e.exam_date,
-		       e.start_time,
-		       e.end_time,
-		       e.exam_type,
-		       e.course_id AS course_id,
-		       c.name AS course_name,
-		       c.exam_duration,
-		       cl.name AS classroom_names,
-		       cl.near_info AS classroom_location
+			   e.exam_date,
+			   e.start_time,
+			   e.end_time,
+			   e.exam_type,
+			   e.course_id AS course_id,
+			   c.name AS course_name,
+			   c.exam_duration,
+			   cl.name AS classroom_names,
+			   cl.near_info AS classroom_location
 		FROM exam_invigilators ei
 		JOIN exams e ON ei.exam_id = e.id
 		JOIN courses c ON e.course_id = c.id
@@ -7391,15 +7482,15 @@ def api_instructor_schedule_pdf():
 	cur.execute(
 		"""
 		SELECT e.id,
-		       e.exam_date,
-		       e.start_time,
-		       e.end_time,
-		       e.exam_type,
-		       e.course_id AS course_id,
-		       c.name AS course_name,
-		       c.exam_duration,
-		       ci.full_name AS course_instructor_name,
-		       cl.name AS classroom_name
+			   e.exam_date,
+			   e.start_time,
+			   e.end_time,
+			   e.exam_type,
+			   e.course_id AS course_id,
+			   c.name AS course_name,
+			   c.exam_duration,
+			   ci.full_name AS course_instructor_name,
+			   cl.name AS classroom_name
 		FROM exam_invigilators ei
 		JOIN exams e ON ei.exam_id = e.id
 		JOIN courses c ON e.course_id = c.id
@@ -7836,14 +7927,14 @@ def api_student_schedule_pdf():
 	cur.execute(
 		"""
 		SELECT e.id,
-		       e.exam_date,
-		       e.start_time,
-		       e.end_time,
-		       e.exam_type,
-		       c.name AS course_name,
-		       c.exam_duration,
-		       i.full_name AS instructor_name,
-		       cl.name AS classroom_name
+			   e.exam_date,
+			   e.start_time,
+			   e.end_time,
+			   e.exam_type,
+			   c.name AS course_name,
+			   c.exam_duration,
+			   i.full_name AS instructor_name,
+			   cl.name AS classroom_name
 		FROM exam_student_classrooms esc
 		JOIN exams e ON esc.exam_id = e.id
 		JOIN courses c ON e.course_id = c.id
@@ -8262,7 +8353,7 @@ def api_student_info():
 	cur.execute(
 		"""
 		SELECT c.id, c.name, c.exam_duration, c.exam_type, c.exam_exists,
-		       i.full_name AS instructor_name
+			   i.full_name AS instructor_name
 		FROM student_courses sc
 		JOIN courses c ON sc.course_id = c.id
 		JOIN instructors i ON c.instructor_id = i.id
@@ -8277,14 +8368,14 @@ def api_student_info():
 	cur.execute(
 		"""
 		SELECT e.id,
-		       e.exam_date,
-		       e.start_time,
-		       e.end_time,
-		       e.exam_type,
-		       c.name AS course_name,
-		       c.exam_duration,
-		       cl.name AS classroom_names,
-		       cl.near_info AS classroom_location
+			   e.exam_date,
+			   e.start_time,
+			   e.end_time,
+			   e.exam_type,
+			   c.name AS course_name,
+			   c.exam_duration,
+			   cl.name AS classroom_names,
+			   cl.near_info AS classroom_location
 		FROM exam_student_classrooms esc
 		JOIN exams e ON esc.exam_id = e.id
 		JOIN courses c ON e.course_id = c.id
@@ -8586,8 +8677,8 @@ def edit_course(course_id):
 						"""
 						UPDATE courses
 						SET name=%s, department_id=%s, instructor_id=%s,
-						    exam_duration=%s, exam_type=%s,
-						    exam_exists=%s, special_notes=%s
+							exam_duration=%s, exam_type=%s,
+							exam_exists=%s, special_notes=%s
 						WHERE id=%s
 						""",
 						(name, department_id, instructor_id, exam_duration, exam_type, exam_exists, special_notes, course_id),
@@ -8664,7 +8755,7 @@ def ogrenci_panel():
 		cur.execute(
 				"""
 				SELECT c.id, c.name, c.exam_duration, c.exam_type,
-				       i.full_name AS instructor_name
+					   i.full_name AS instructor_name
 				FROM student_courses sc
 				JOIN courses c ON sc.course_id = c.id
 				JOIN instructors i ON c.instructor_id = i.id
@@ -8679,8 +8770,8 @@ def ogrenci_panel():
 		cur.execute(
 				"""
 				SELECT e.id, e.exam_date, e.start_time, e.end_time, e.exam_type,
-				       c.name AS course_name,
-				       GROUP_CONCAT(cl.name SEPARATOR ', ') AS classroom_names
+					   c.name AS course_name,
+					   GROUP_CONCAT(cl.name SEPARATOR ', ') AS classroom_names
 				FROM student_courses sc
 				JOIN courses c ON sc.course_id = c.id
 				JOIN exams e ON e.course_id = c.id

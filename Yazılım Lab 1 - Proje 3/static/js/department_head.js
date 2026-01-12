@@ -397,6 +397,7 @@ function DepartmentHeadDashboard() {
 
 	// Dersler
 	const [courses, setCourses] = React.useState([]);
+	const [classrooms, setClassrooms] = React.useState([]);
 	const [instructors, setInstructors] = React.useState([]);
 	const [courseForm, setCourseForm] = React.useState({ name: "", instructor_id: "", exam_duration: "60", manual_exam_duration: "", exam_type: "yazili", exam_exists: true, special_notes: "" });
 	const [editingCourse, setEditingCourse] = React.useState(null);
@@ -404,9 +405,14 @@ function DepartmentHeadDashboard() {
 	const [selectedCourseForStudents, setSelectedCourseForStudents] = React.useState(null);
 	const [courseEnrolledStudents, setCourseEnrolledStudents] = React.useState(null); // null = yükleniyor / henüz çekilmedi
 	const [courseEnrolledStudentsError, setCourseEnrolledStudentsError] = React.useState(null);
+	const [showAssignRoomModal, setShowAssignRoomModal] = React.useState(false);
+	const [assignRoomCourse, setAssignRoomCourse] = React.useState(null);
+	const [assignRoomType, setAssignRoomType] = React.useState("None"); // None, Lab, Dean, Other
+	const [assignRoomName, setAssignRoomName] = React.useState("");
 
 	// Öğretim Üyeleri ve Öğrenciler
 	const [instructorsList, setInstructorsList] = React.useState([]);
+	const [allInstructorsList, setAllInstructorsList] = React.useState([]);
 	const [availableUsers, setAvailableUsers] = React.useState([]);
 	const [instructorForm, setInstructorForm] = React.useState({ user_id: "", full_name: "" });
 	const [newUserForm, setNewUserForm] = React.useState({ username: "", password: "", full_name: "", role: "ogretim_uyesi" });
@@ -733,13 +739,24 @@ function DepartmentHeadDashboard() {
 		} catch (e) { showMessage("Dersler yuklenemedi."); }
 	};
 
+	const loadClassrooms = async () => {
+		try {
+			const res = await fetch("/api/classrooms", { credentials: "include" });
+			if (res.ok) {
+				const data = await res.json();
+				setClassrooms(data || []);
+			}
+		} catch (e) {}
+	};
+
 	const loadInstructors = async () => {
 		try {
 			const res = await fetch("/api/bolum/users-list", { credentials: "include" });
 			if (res.ok) {
 				const data = await res.json();
 				setInstructorsList(data.instructors || []);
-				setInstructors(data.instructors || []); // <-- DÜZELTME: instructors state'i de güncelleniyor
+				setAllInstructorsList(data.all_instructors || []);
+				setInstructors(data.instructors || []);
 				setStudentsList(data.students || []);
 				setEnrollmentStudents(data.students || []);
 				setEnrollmentCourses(data.courses || []);
@@ -751,7 +768,7 @@ function DepartmentHeadDashboard() {
 
 	const loadAllData = async () => {
 		try {
-			await Promise.all([ loadCourses(), loadInstructors(), loadExamSchedule(), loadPendingInvigilators(), loadAdditionalInvigilatorRequests() ]);
+			await Promise.all([ loadCourses(), loadInstructors(), loadExamSchedule(), loadPendingInvigilators(), loadAdditionalInvigilatorRequests(), loadClassrooms() ]);
 			setLoading(false);
 		} catch (e) { setLoading(false); }
 	};
@@ -989,6 +1006,43 @@ function DepartmentHeadDashboard() {
 			showMessage("Ders silindi.");
 			loadCourses();
 		} catch (e) { showMessage("Ders silinemedi."); }
+	};
+
+		const openAssignRoomModal = (course) => {
+		setAssignRoomCourse(course);
+		const currentName = course.assigned_classroom_name || "";
+		if (currentName === "Laboratuvar") {
+			setAssignRoomType("Lab");
+			setAssignRoomName("Laboratuvar");
+		} else if (currentName === "Dekanlık") {
+			setAssignRoomType("Dean");
+			setAssignRoomName("Dekanlık");
+		} else if (currentName) {
+			setAssignRoomType("Other");
+			setAssignRoomName(currentName);
+		} else {
+			setAssignRoomType("None");
+			setAssignRoomName("");
+		}
+		setShowAssignRoomModal(true);
+	};
+
+	const handleAssignRoomSubmit = async () => {
+		if (!assignRoomCourse) return;
+		try {
+			const res = await fetch(`/api/bolum/courses/${assignRoomCourse.id}/assign-classroom`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				credentials: "include",
+				body: JSON.stringify({ classroom_name: assignRoomType === "None" ? "" : assignRoomName }),
+			});
+			if (!res.ok) throw new Error();
+			showMessage("Derslik ataması güncellendi.");
+			setShowAssignRoomModal(false);
+			loadCourses();
+		} catch (e) {
+			showMessage("Atama yapılamadı.");
+		}
 	};
 
 	const loadAvailabilities = async (instructorId) => {
@@ -1254,6 +1308,67 @@ function DepartmentHeadDashboard() {
 		XLSX.writeFile(wb, "sinav_programi_bolum.xlsx");
 	};
 
+		const renderAssignRoomModal = () => {
+		if (!showAssignRoomModal || !assignRoomCourse) return null;
+		return React.createElement("div", { className: "modal-overlay", onClick: () => setShowAssignRoomModal(false) },
+			React.createElement("div", { className: "modal-content-modern", onClick: (e) => e.stopPropagation() },
+				React.createElement("div", { className: "modal-header-modern" },
+					React.createElement("h4", null, "Derslik Ata"),
+					React.createElement("button", { className: "btn-close-modern", onClick: () => setShowAssignRoomModal(false) }, "×")
+				),
+				React.createElement("div", { className: "modal-body-modern" },
+					React.createElement("p", null, React.createElement("strong", null, "Ders: "), assignRoomCourse.name),
+					React.createElement("div", { className: "mb-3" },
+						React.createElement("label", { className: "form-label" }, "Derslik Tipi"),
+						React.createElement("div", { className: "d-flex flex-column gap-2" },
+							React.createElement("label", { className: "form-check-label" },
+								React.createElement("input", {
+									type: "radio", className: "form-check-input me-2", name: "roomType",
+									checked: assignRoomType === "None",
+									onChange: () => { setAssignRoomType("None"); setAssignRoomName(""); }
+								}), "Seçim Yok (Otomatik)"
+							),
+							React.createElement("label", { className: "form-check-label" },
+								React.createElement("input", {
+									type: "radio", className: "form-check-input me-2", name: "roomType",
+									checked: assignRoomType === "Lab",
+									onChange: () => { setAssignRoomType("Lab"); setAssignRoomName("Laboratuvar"); }
+								}), "Laboratuvar"
+							),
+							React.createElement("label", { className: "form-check-label" },
+								React.createElement("input", {
+									type: "radio", className: "form-check-input me-2", name: "roomType",
+									checked: assignRoomType === "Dean",
+									onChange: () => { setAssignRoomType("Dean"); setAssignRoomName("Dekanlık"); }
+								}), "Dekanlık"
+							),
+							React.createElement("label", { className: "form-check-label" },
+								React.createElement("input", {
+									type: "radio", className: "form-check-input me-2", name: "roomType",
+									checked: assignRoomType === "Other",
+									onChange: () => { setAssignRoomType("Other"); if(assignRoomName === "Laboratuvar" || assignRoomName === "Dekanlık") setAssignRoomName(""); }
+								}), "Diğer"
+							)
+						)
+					),
+					assignRoomType === "Other" && React.createElement("div", { className: "mb-3" },
+						React.createElement("label", { className: "form-label" }, "Derslik Adı Giriniz"),
+						React.createElement("input", {
+							type: "text",
+							className: "form-control",
+							value: assignRoomName,
+							onChange: (e) => setAssignRoomName(e.target.value)
+						})
+					)
+				),
+				React.createElement("div", { className: "modal-footer-modern" },
+					React.createElement("button", { className: "btn btn-modern btn-secondary", onClick: () => setShowAssignRoomModal(false) }, "İptal"),
+					React.createElement("button", { className: "btn btn-modern btn-primary", onClick: handleAssignRoomSubmit }, "Kaydet")
+				)
+			)
+		);
+	};
+
 	// --- GÖRÜNÜM ---
 
 	function renderCourses() {
@@ -1391,7 +1506,8 @@ function DepartmentHeadDashboard() {
 						React.createElement("th", null, "Ogr. Sayisi"), 
 						React.createElement("th", null, "Sınav Süresi"), 
 						React.createElement("th", null, "Sınav Türü"), 
-						React.createElement("th", null, "Sinav"), 
+						React.createElement("th", null, "Sinav"),
+						React.createElement("th", null, "Özel Derslik"),
 						React.createElement("th", null, "Islemler")
 					)
 				),
@@ -1409,6 +1525,7 @@ function DepartmentHeadDashboard() {
 								c.exam_type === "diger" ? "Diğer" : "-"
 							),
 							React.createElement("td", null, c.exam_exists ? "Evet" : "Hayir"),
+							React.createElement("td", null, c.assigned_classroom_name || "-"),
 							React.createElement("td", null, 
 								React.createElement("button", {
 									className: "btn btn-modern btn-primary me-1",
@@ -1431,6 +1548,10 @@ function DepartmentHeadDashboard() {
 										}); 
 									} 
 								}, "Düzenle"),
+								React.createElement("button", {
+									className: "btn btn-modern btn-outline-secondary me-1",
+									onClick: () => openAssignRoomModal(c)
+								}, "Derslik Ata"),
 								React.createElement("button", { className: "btn btn-modern btn-danger", onClick: () => handleCourseDelete(c.id) }, "Sil")
 							)
 						)
@@ -2134,7 +2255,7 @@ const renderAdditionalInvigilatorRequestsModal = () => {
                                                     onChange: (e) => setAdditionalAssignSelection((prev) => ({ ...prev, [r.id]: e.target.value })),
                                                 },
                                                 React.createElement("option", { value: "" }, "Seçiniz..."),
-                                                (instructorsList || []).map((i) => React.createElement("option", { key: i.id, value: i.id }, i.full_name))
+                                                (allInstructorsList || []).map((i) => React.createElement("option", { key: i.id, value: i.id }, i.full_name))
                                             )
                                         ),
                                         React.createElement(
@@ -2366,6 +2487,7 @@ const renderAdditionalInvigilatorRequestsModal = () => {
 			activeTab === "schedule" && renderSchedule()
 		),
 		renderCourseStudentsModal(),
+		renderAssignRoomModal(),
 		renderUserModal(),
 		renderExamDetailModal(),
 		renderPendingInvigilatorsModal(),

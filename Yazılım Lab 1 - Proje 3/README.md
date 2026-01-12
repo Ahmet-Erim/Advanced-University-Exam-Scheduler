@@ -34,6 +34,10 @@ Bu proje, üniversite düzeyinde **sınav planlama ve yönetimi** sürecini diji
   - Izgara PDF olarak sınav programı dışa aktarma (`/exams/schedule/export-pdf-grid`) 
   - Öğretim üyesi ve öğrenci için PDF sınav programı (`/api/instructor/schedule/pdf`, `/api/student/schedule/pdf`)
   - Sınav başına derslik, gözetmen ve öğrenci dağılımı detayları
+  - İstemci tarafı (React) Excel ve PDF raporlama
+- **İnteraktif Tanıtım (Onboarding) Sistemi**
+  - Her rol için (Admin, Bölüm Başkanı, Öğretim Üyesi) panele ilk girişte çalışan sesli ve görsel rehber.
+  - `manifest.json` üzerinden yönetilen adımlar, ses dosyaları ve altyazı senkronizasyonu.
 
 ---
 
@@ -45,6 +49,8 @@ Bu proje, üniversite düzeyinde **sınav planlama ve yönetimi** sürecini diji
 - **Frontend**:
   - Flask template sistemi (Jinja) ile temel HTML
   - React (CDN üzerinden) ile Admin / Bölüm Başkanı / Öğrenci panelleri
+  - `SheetJS (XLSX)`: İstemci tarafı Excel dışa aktarma
+  - `jsPDF` ve `jsPDF-AutoTable`: İstemci tarafı PDF üretimi
   - Bootstrap 5, Google Fonts (Poppins)
 - **Dosya işlemleri**:
   - `openpyxl` ile `.xlsx` okuma (Bölüm yetkilisi: toplu kullanıcı içe aktarma)
@@ -223,6 +229,7 @@ Uygulama varsayılan olarak `http://127.0.0.1:5000/` adresinde çalışır.
     - `GET /api/exams/schedule`
     - `GET /exams/schedule/export`
     - `GET /exams/schedule/export-pdf-grid` *(ReportLab gerekli)*
+    - Panel üzerinden Excel (XLSX) ve PDF indirme (İstemci tarafı)
   - Sınıf listesi (.xls) içe aktarma
     - `POST /api/admin/import_class_lists` *(xlrd==1.2.0 gerekli)*
 
@@ -251,6 +258,7 @@ Uygulama varsayılan olarak `http://127.0.0.1:5000/` adresinde çalışır.
     - `DELETE /api/bolum/availabilities/<id>`
   - Kendi bölümüne ait sınav programını görmek
     - `GET /api/exams/schedule` (rol bazlı filtre uygulanır)
+    - Panel üzerinden Excel (XLSX) ve PDF indirme (İstemci tarafı)
 
 ### 4. Öğretim Üyesi
 
@@ -261,6 +269,7 @@ Uygulama varsayılan olarak `http://127.0.0.1:5000/` adresinde çalışır.
     - Verdiği dersler
     - Gözetmen olarak atandığı sınavlar ve derslikleri
   - PDF sınav programı (gözetmenlik): `GET /api/instructor/schedule/pdf` *(ReportLab gerekli)*
+  - Panel üzerinden Excel (XLSX) indirme (İstemci tarafı)
 
 ### 5. Öğrenci
 

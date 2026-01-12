@@ -17,10 +17,10 @@
       "title": "Dersler",
       "subtitles": [
         { "start": 0, "text": "Ders Yönetimi sayfasının alt kısmında, bölümünüze tanımlanmış olan tüm derslerin detaylı dökümünü görebilirsiniz." },
-        { "start": 8, "text": "Bu tabloda her dersin; sorumlu öğretim üyesini, kayıtlı öğrenci sayısını, sınav süresini ve sınav türünü anlık olarak takip edebilirsiniz." },
-        { "start": 18, "text": "Tablonun sağ tarafındaki işlem butonlarını kullanarak ders bilgilerini güncelleyebilir, o derse kayıtlı öğrenci listesine hızlıca göz atabilir veya ihtiyaca göre dersi sistemden kaldırabilirsiniz." },
-        { "start": 29, "text": "'Sınav' sütunundaki 'Evet' ibaresi, bu dersin sınav takvimine dahil edildiğini onaylar." },
-        { "start": 35, "text": "Mevcut listeyi incelediyseniz, şimdi bir üst bölüme geçerek sisteme nasıl manuel olarak yeni bir ders tanımlayabileceğimize bakalım!" }
+        { "start": 7, "text": "Bu tabloda her dersin; sorumlu öğretim üyesini, kayıtlı öğrenci sayısını, sınav süresini ve sınav türünü anlık olarak takip edebilirsiniz." },
+        { "start": 17 , "text": "Tablonun sağ tarafındaki işlem panelini kullanarak; ders bilgilerini güncelleyebilir, kayıtlı öğrenci listesine anında ulaşabilir veya dersi sistemden silebilirsiniz. Ayrıca, Derslik Ata seçeneği ile sınavın yapılacağı özel mekanı her ders için ayrı ayrı belirleyerek sınav planlamasını özelleştirebilirsiniz." },
+        { "start": 38, "text": "'Sınav' sütunundaki 'Evet' ibaresi, bu dersin sınav takvimine dahil edildiğini onaylar." },
+        { "start": 44, "text": "Mevcut listeyi incelediyseniz, şimdi bir üst bölüme geçerek sisteme nasıl manuel olarak yeni bir ders tanımlayabileceğimize bakalım!" }
       ],
       "image": "/static/onboarding/department_head/02.png",
       "audio": "/static/onboarding/department_head/02.mp3"
